@@ -1,0 +1,24 @@
+﻿@model Movie
+
+<h2>Кинопоиск</h2>
+
+<form method="post">
+    <input type="text" name="title" placeholder="Введите название фильма" />
+    <button type="submit">Поиск</button>
+</form>
+
+@if (Model != null)
+{
+    <hr />
+    <h3>@Model.Title (@Model.Year)</h3>
+    <p><b>Рейтинг IMDb:</b> @Model.imdbRating</p>
+    <p><b>Длительность:</b> @Model.Runtime</p>
+    <p><b>Режиссёр:</b> @Model.Director</p>
+    <p><b>Актёры:</b> @Model.Actors</p>
+    <p><b>Описание:</b> @Model.Plot</p>
+
+    @if (!string.IsNullOrEmpty(Model.Poster) && Model.Poster != "N/A")
+    {
+        <img src="@Model.Poster" width="200" />
+    }
+}
